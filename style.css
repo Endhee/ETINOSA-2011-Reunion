@@ -1,0 +1,1384 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* =========================================
+   1. COLOURS AND GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --green: #087f49;
+    --deep: #064b30;
+    --bright: #19bd75;
+    --mint: #e8f5ee;
+    --ink: #183329;
+    --muted: #64766d;
+    --line: #d7e9de;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #eaf0ec;
+    color: var(--ink);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+/* =========================================
+   2. TOP NAVIGATION
+========================================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 5%;
+    background: #fffffff5;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    color: var(--deep);
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: var(--bright);
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.topbar nav a {
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.topbar nav a:hover {
+    color: var(--bright);
+}
+
+.topbar button {
+    border: 0;
+    border-radius: 30px;
+    padding: 11px 16px;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .25s ease;
+}
+
+.topbar button:hover {
+    background: var(--deep);
+}
+
+/* =========================================
+   3. BOOKLET PAGE STRUCTURE
+========================================= */
+
+main {
+    padding: 32px 15px 55px;
+}
+
+.page {
+    position: relative;
+    width: min(100%, 794px);
+    min-height: 1123px;
+    margin: 0 auto 30px;
+    padding: 65px 76px 60px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 15px 45px #123c271c;
+}
+
+.page footer {
+    position: absolute;
+    right: 76px;
+    bottom: 28px;
+    left: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+/* =========================================
+   4. ANIMATED COVER BACKGROUND
+========================================= */
+
+.cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 48px 65px 55px;
+    text-align: center;
+    color: var(--deep);
+    background: linear-gradient(
+        135deg,
+        #effcf3,
+        #d5f5df,
+        #b8edca,
+        #eafaf0
+    );
+    background-size: 300% 300%;
+    animation: softGreenFlow 16s ease-in-out infinite;
+}
+
+/* Soft moving green waves */
+
+.cover::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 30%, #ffffff 0%, transparent 35%),
+        radial-gradient(ellipse at 75% 25%, #8ce3a9 0%, transparent 38%),
+        radial-gradient(ellipse at 55% 80%, #a8e9bd 0%, transparent 40%),
+        radial-gradient(ellipse at 10% 85%, #ffffffb0 0%, transparent 30%);
+    filter: blur(28px);
+    animation: softWaveMovement 12s ease-in-out infinite alternate;
+}
+
+/* Moving particles and light sweep */
+
+.cover::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle, #51bd79 1px, transparent 2px),
+        linear-gradient(
+            125deg,
+            transparent 35%,
+            #ffffff65 48%,
+            #8cdda45c 53%,
+            transparent 65%
+        );
+    background-size: 48px 48px, 73px 73px, 200% 200%;
+    opacity: .65;
+    animation: particleFlow 18s linear infinite;
+}
+
+/* Full-cover spiral animation */
+
+.cover .spiral-animation {
+    position: absolute;
+    inset: -20%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cover .spiral-animation span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 75%;
+    border: 1.5px solid rgba(8, 127, 73, .22);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: fullCoverSpiral 18s linear infinite;
+}
+
+.cover .spiral-animation span:nth-child(2) {
+    width: 145%;
+    height: 90%;
+    border-color: rgba(25, 189, 117, .28);
+    animation-duration: 24s;
+    animation-direction: reverse;
+}
+
+.cover .spiral-animation span:nth-child(3) {
+    width: 170%;
+    height: 105%;
+    border-color: rgba(8, 127, 73, .13);
+    animation-duration: 30s;
+}
+
+/* Keep actual cover content above animations */
+
+.cover > *:not(.spiral-animation) {
+    position: relative;
+    z-index: 3;
+}
+
+@keyframes softGreenFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes softWaveMovement {
+    0% {
+        transform: translate(-7%, -5%) rotate(-5deg) scale(1);
+    }
+
+    50% {
+        transform: translate(7%, 5%) rotate(5deg) scale(1.12);
+    }
+
+    100% {
+        transform: translate(-4%, 8%) rotate(-4deg) scale(1.08);
+    }
+}
+
+@keyframes particleFlow {
+    0% {
+        transform: translate(0, 0);
+        background-position: 0 0, 25px 30px, 0% 50%;
+    }
+
+    50% {
+        transform: translate(-3%, 3%);
+        background-position: 48px -48px, -35px 65px, 100% 50%;
+    }
+
+    100% {
+        transform: translate(0, 0);
+        background-position: 96px -96px, -95px 130px, 0% 50%;
+    }
+}
+
+@keyframes fullCoverSpiral {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* =========================================
+   5. COVER CONTENT AND TYPOGRAPHY
+========================================= */
+
+.cover .association {
+    margin: 0;
+    max-width: 100%;
+    color: var(--deep);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+    line-height: 1.5;
+}
+
+/* Logo */
+
+.logo-background {
+    position: relative;
+    z-index: 4;
+    isolation: isolate;
+    width: 205px;
+    height: 205px;
+    margin: 14px auto 19px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 8px 30px #002d1926;
+}
+
+.logo-background .wave {
+    display: none;
+}
+
+.logo-background .logo {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 94%;
+    height: 94%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+    background: transparent;
+    border-radius: 0;
+}
+
+/* Cover title */
+
+.cover h1 {
+    max-width: 100%;
+    margin: 0;
+    color: var(--deep);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.55rem;
+    font-weight: 600;
+    line-height: 1.22;
+}
+
+.cover h1 em {
+    color: var(--green);
+    font-style: italic;
+}
+
+/* Decorative divider */
+
+.cover .rule {
+    width: 85px;
+    height: 2px;
+    margin: 17px auto;
+    background: #087f4940;
+}
+
+/* Theme heading */
+
+.cover .eyebrow {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-size: .67rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+}
+
+.cover h2 {
+    margin: 0;
+    color: var(--deep);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.cover h2 span {
+    color: var(--green);
+    font-size: .88em;
+}
+
+.cover .subtitle {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: .8rem;
+    font-style: italic;
+}
+
+/* =========================================
+   6. DATE AND VENUE BOXES
+========================================= */
+
+.cover .details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 17px;
+}
+
+.cover .details div {
+    padding: 13px 12px;
+    border: 1px solid #087f4930;
+    border-radius: 10px;
+    background: #ffffff80;
+    backdrop-filter: blur(5px);
+}
+
+.cover .details small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--green);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+}
+
+.cover .details b {
+    display: block;
+    color: var(--deep);
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.cover .details p {
+    margin: 5px 0 0;
+    color: #315b45;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+/* Cover tagline */
+
+.cover .tagline {
+    margin: 15px 0 0;
+    color: var(--deep);
+    font-size: .75rem;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* Cover watermark */
+
+.cover .watermark {
+    position: absolute;
+    right: 5%;
+    bottom: 5%;
+    z-index: 1;
+    color: rgba(8, 127, 73, .07);
+}
+
+/* =========================================
+   7. INTERIOR PAGE HEADINGS
+========================================= */
+
+.section-head {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-head .eyebrow {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.section-head h2 {
+    margin: 0;
+    color: var(--deep);
+    font: 600 2.7rem/1.1 'Playfair Display', Georgia, serif;
+}
+
+.section-head h2 span {
+    color: var(--bright);
+}
+
+.section-head > p:last-child {
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+.section-head.compact {
+    margin-bottom: 20px;
+}
+
+.section-head.compact h2 {
+    font-size: 2.25rem;
+}
+
+/* =========================================
+   8. PROGRAMME / AGENDA LIST
+========================================= */
+
+.agenda-list {
+    display: grid;
+    gap: 9px;
+}
+
+.agenda-list article {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 13px;
+    align-items: start;
+    padding: 11px 13px;
+    border: 1px solid #e5f0e9;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #f7fbf8, white 72%);
+    break-inside: avoid;
+}
+
+.agenda-list article > b {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background: var(--mint);
+    color: var(--green);
+    font-size: .76rem;
+}
+
+.agenda-list h3 {
+    margin: 1px 0 0;
+    color: #203b2e;
+    font-size: .92rem;
+    line-height: 1.45;
+}
+
+.agenda-list p {
+    margin: 4px 0 0;
+    color: #65776d;
+    font-size: .8rem;
+    line-height: 1.45;
+}
+
+.agenda-list ol {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: #65776d;
+    font-size: .78rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   9. CLOSING MESSAGE
+========================================= */
+
+.closing-note {
+    margin-top: 23px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 13px;
+    background: var(--deep);
+    color: white;
+}
+
+.closing-note strong {
+    color: #9ce0b9;
+}
+
+.closing-note h3 {
+    margin: 6px 0;
+    font: 500 1.3rem 'Playfair Display', Georgia, serif;
+}
+
+.closing-note p {
+    margin: 0;
+    color: #d2e9db;
+    font-size: .8rem;
+}
+
+/* =========================================
+   10. WATERMARK
+========================================= */
+
+.watermark {
+    position: absolute;
+    right: 5%;
+    bottom: 5%;
+    z-index: 0;
+    color: rgba(255, 255, 255, .07);
+    font-family: Georgia, serif;
+    font-size: 320px;
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =========================================
+   11. EXECUTIVES PAGE
+========================================= */
+
+.executives-page .section-head {
+    margin-bottom: 22px;
+}
+
+.executives-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 25px 22px;
+}
+
+.executive-card {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 16px 12px 18px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dcebe1;
+    border-radius: 16px;
+    box-shadow: 0 7px 20px rgba(6, 75, 48, .08);
+    transition: transform .3s ease, box-shadow .3s ease;
+    break-inside: avoid;
+}
+
+.executive-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 50%;
+    height: 4px;
+    background: var(--bright);
+    border-radius: 0 0 8px 8px;
+}
+
+.executive-photo {
+    width: min(100%, 135px);
+    aspect-ratio: 1 / 1;
+    margin: 5px auto 14px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #cde5d5;
+    border-radius: 13px;
+    background: #edf6f0;
+}
+
+.executive-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 9px;
+}
+
+/* President portrait */
+
+.executive-photo.president-photo img {
+    object-fit: contain;
+    object-position: center top;
+}
+
+.executive-card h3 {
+    margin: 0 0 6px;
+    color: var(--deep);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+.executive-card p {
+    margin: 0;
+    color: var(--green);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   12. FINAL FAREWELL PAGE
+========================================= */
+
+.farewell-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 35px 30px 22px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #effcf3,
+        #d5f5df,
+        #b8edca,
+        #eafaf0
+    );
+    background-size: 300% 300%;
+    animation: softGreenFlow 16s ease-in-out infinite;
+}
+
+.farewell-page::before,
+.farewell-page::after {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    pointer-events: none;
+}
+
+.farewell-page::before {
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 15% 30%, #ffffff, transparent 35%),
+        radial-gradient(ellipse at 75% 70%, #8ce3a980, transparent 40%),
+        radial-gradient(ellipse at 50% 50%, #b8edca99, transparent 45%);
+    filter: blur(28px);
+    animation: softWaveMovement 12s ease-in-out infinite alternate;
+}
+
+.farewell-page::after {
+    z-index: 1;
+    background:
+        radial-gradient(circle, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle, #51bd79 1px, transparent 2px);
+    background-size: 48px 48px, 73px 73px;
+    opacity: .55;
+    animation: particleFlow 18s linear infinite;
+}
+
+.farewell-page > * {
+    position: relative;
+    z-index: 2;
+}
+
+.farewell-top {
+    position: relative;
+    z-index: 2;
+}
+
+.farewell-top .eyebrow {
+    color: var(--green);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+.farewell-star {
+    display: block;
+    margin-top: 15px;
+    color: #b58b45;
+    font-size: 1.5rem;
+}
+
+.farewell-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+}
+
+.farewell-logo {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.farewell-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.farewell-intro {
+    margin-bottom: 15px;
+    color: var(--green);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+}
+
+.farewell-content h2 {
+    margin: 0;
+    color: var(--deep);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.farewell-content h2 span {
+    color: var(--green);
+    font-style: italic;
+}
+
+.farewell-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px auto;
+    color: #b58b45;
+}
+
+.farewell-divider span {
+    width: 45px;
+    height: 1px;
+    background: #b58b45;
+}
+
+.farewell-message {
+    max-width: 350px;
+    margin: 0 auto 18px;
+    color: var(--ink);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.farewell-thanks {
+    max-width: 330px;
+    margin: 0 auto 14px;
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.7;
+}
+
+.farewell-wish {
+    color: var(--green);
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.farewell-bottom {
+    position: relative;
+    z-index: 2;
+    margin-top: 25px;
+}
+
+.farewell-bottom p {
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: .6rem;
+    letter-spacing: .2em;
+}
+
+.farewell-bottom strong {
+    color: var(--deep);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: .12em;
+}
+
+.farewell-page footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 25px;
+}
+
+
+/* Final page footer and designer credit */
+
+.farewell-page .final-footer {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    margin: 25px 0 0;
+    padding: 0 0 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.final-footer .designer-credit {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: #789187;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-align: center;
+    white-space: nowrap;
+    opacity: .85;
+}
+
+
+
+
+/* =========================================
+   14. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .topbar {
+        flex-wrap: wrap;
+        padding: 11px 15px;
+    }
+
+    .topbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+    }
+
+    .topbar nav a {
+        font-size: .77rem;
+    }
+
+    .topbar button {
+        padding: 9px 12px;
+        font-size: .72rem;
+    }
+
+    main {
+        padding: 13px 7px 28px;
+    }
+
+    .page {
+        min-height: 0;
+        padding: 40px 21px 65px;
+        margin-bottom: 16px;
+    }
+
+    .page footer {
+        right: 21px;
+        left: 21px;
+        bottom: 20px;
+        font-size: .51rem;
+    }
+
+    /* Cover mobile layout */
+
+    .cover {
+        padding: 35px 19px 65px;
+    }
+
+    .cover .association {
+        max-width: 290px;
+        font-size: .65rem;
+        letter-spacing: .12em;
+    }
+
+    .logo-background {
+        width: 175px;
+        height: 175px;
+        margin: 13px auto 18px;
+    }
+
+    .logo-background .logo {
+        width: 96%;
+        height: 96%;
+    }
+
+    .cover h1 {
+        font-size: clamp(1.65rem, 7vw, 2.1rem);
+        line-height: 1.2;
+    }
+
+    .cover .rule {
+        margin: 15px auto;
+    }
+
+    .cover h2 {
+        font-size: 1.4rem;
+    }
+
+    .cover .details {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        margin-top: 14px;
+    }
+
+    .cover .details div {
+        padding: 12px 10px;
+    }
+
+    .cover .tagline {
+        margin-top: 13px;
+        font-size: .7rem;
+    }
+
+    /* Interior headings */
+
+    .section-head h2 {
+        font-size: 2.1rem;
+    }
+
+    .section-head.compact h2 {
+        font-size: 1.9rem;
+    }
+
+    /* Agenda */
+
+    .agenda-list article {
+        grid-template-columns: 33px 1fr;
+        gap: 9px;
+        padding: 9px;
+    }
+
+    .agenda-list article > b {
+        width: 31px;
+        height: 31px;
+    }
+
+    .agenda-list h3 {
+        font-size: .84rem;
+    }
+
+    .agenda-list p,
+    .agenda-list ol {
+        font-size: .74rem;
+    }
+
+    /* Executives */
+
+    .executives-grid {
+        gap: 17px 12px;
+    }
+
+    .executive-card {
+        padding: 13px 8px 15px;
+        border-radius: 13px;
+    }
+
+    .executive-photo {
+        width: min(100%, 115px);
+        margin-bottom: 11px;
+    }
+
+    .executive-card h3 {
+        font-size: .85rem;
+    }
+
+    .executive-card p {
+        font-size: .65rem;
+    }
+
+    /* Closing note */
+
+    .closing-note {
+        padding: 16px 12px;
+    }
+
+    /* Farewell */
+
+    .farewell-page {
+        padding: 28px 22px 18px;
+    }
+
+    .farewell-logo {
+        width: 75px;
+        height: 75px;
+        margin-bottom: 20px;
+    }
+
+    .farewell-content h2 {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+    }
+
+    .farewell-message {
+        font-size: .92rem;
+    }
+
+    .cover .spiral-animation span {
+        border-width: 1px;
+    }
+}
+
+/* =========================================
+   15. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cover,
+    .farewell-page,
+    .cover::before,
+    .cover::after,
+    .farewell-page::before,
+    .farewell-page::after,
+    .cover .spiral-animation span {
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   16. PRINT / A5 SETTINGS
+========================================= */
+
+@page {
+    size: A5;
+    margin: 0;
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .topbar {
+        display: none;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    .page {
+        width: 148mm;
+        height: 210mm;
+        min-height: 210mm;
+        margin: 0;
+        padding: 12mm 13mm 16mm;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+    }
+
+    /* Light cover background with readable dark text */
+
+    .cover {
+        padding: 10mm 12mm 13mm;
+        background: linear-gradient(
+            135deg,
+            #effcf3,
+            #d5f5df,
+            #b8edca,
+            #eafaf0
+        ) !important;
+        animation: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .cover::before,
+    .cover::after,
+    .cover .spiral-animation span {
+        animation: none !important;
+    }
+
+    .cover .association {
+        font-size: 7pt;
+    }
+
+    .logo-background {
+        width: 38mm;
+        height: 38mm;
+        margin: 3mm auto 4mm;
+        box-shadow: none;
+    }
+
+    .cover h1 {
+        font-size: 25pt;
+    }
+
+    .cover .rule {
+        margin: 3mm auto;
+    }
+
+    .cover h2 {
+        font-size: 15pt;
+    }
+
+    .cover .details {
+        margin-top: 4mm;
+        gap: 2mm;
+    }
+
+    .cover .details div {
+        padding: 3mm 2mm;
+        backdrop-filter: none;
+    }
+
+    .cover .details b {
+        font-size: 7pt;
+    }
+
+    .cover .details p {
+        font-size: 6pt;
+    }
+
+    .cover .tagline {
+        margin-top: 3mm;
+        font-size: 7pt;
+    }
+
+    /* Interior headings */
+
+    .section-head {
+        margin-bottom: 4mm;
+        padding-bottom: 3mm;
+    }
+
+    .section-head h2 {
+        font-size: 23pt;
+    }
+
+    .section-head.compact h2 {
+        font-size: 20pt;
+    }
+
+    /* Agenda */
+
+    .agenda-list {
+        gap: 1.7mm;
+    }
+
+    .agenda-list article {
+        grid-template-columns: 7mm 1fr;
+        gap: 2.5mm;
+        padding: 1.8mm 2mm;
+    }
+
+    .agenda-list article > b {
+        width: 6.5mm;
+        height: 6.5mm;
+        font-size: 7pt;
+    }
+
+    .agenda-list h3 {
+        font-size: 7.8pt;
+    }
+
+    .agenda-list p,
+    .agenda-list ol {
+        font-size: 6.8pt;
+    }
+
+    /* Closing note */
+
+    .closing-note {
+        margin-top: 3mm;
+        padding: 2mm;
+    }
+
+    .closing-note h3 {
+        font-size: 9pt;
+    }
+
+    .closing-note p {
+        font-size: 6.5pt;
+    }
+
+    /* Page footer */
+
+    .page footer {
+        right: 13mm;
+        left: 13mm;
+        bottom: 7mm;
+    }
+
+    /* Executive portraits */
+
+    .executives-page .section-head {
+        margin-bottom: 3mm;
+        padding-bottom: 2mm;
+    }
+
+    .executives-grid {
+        gap: 3mm 5mm;
+    }
+
+    .executive-card {
+        padding: 2mm;
+        box-shadow: none;
+    }
+
+    .executive-photo {
+        width: 29mm;
+        height: 29mm;
+        border-radius: 2mm;
+    }
+
+    .executive-card h3 {
+        margin: 1.5mm 0 .5mm;
+        font-size: 7.5pt;
+    }
+
+    .executive-card p {
+        font-size: 6.5pt;
+    }
+
+    /* Farewell page */
+
+    .farewell-page {
+        min-height: 210mm;
+        padding: 12mm 10mm 7mm;
+        background: #ffffff !important;
+        animation: none;
+        break-after: page;
+    }
+
+    .farewell-logo {
+        width: 25mm;
+        height: 25mm;
+    }
+
+    .farewell-content h2 {
+        font-size: 27pt;
+    }
+
+    .farewell-message {
+        font-size: 10pt;
+    }
+
+    .farewell-page::before,
+    .farewell-page::after {
+        display: none;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
+/* =========================================
+   18. COVER HEIGHT AND VERTICAL BALANCE
+========================================= */
+
+.cover {
+    min-height: 850px;
+    justify-content: center;
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .cover {
+        min-height: 780px;
+        padding: 30px 19px 45px;
+    }
+}
+
+/* Preserve full A5 page when printing */
+@media print {
+    .cover {
+        min-height: 210mm;
+        height: 210mm;
+        justify-content: center;
+        padding: 10mm 12mm 13mm;
+    }
+}
